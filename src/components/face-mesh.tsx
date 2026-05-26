@@ -5,7 +5,12 @@ import { useEffect, useRef, useState } from "react";
 type Point = { x: number; y: number; z: number };
 type MeshData = { points: Point[]; w: number; h: number };
 
-const ACTIVE_INDEX = 4; // nose tip — anchors the gaze
+// MediaPipe FaceLandmarker iris indices (478-point model)
+const IRIS_INDICES = new Set([
+  468, 469, 470, 471, 472, // right iris (5 points)
+  473, 474, 475, 476, 477, // left iris (5 points)
+]);
+const IRIS_CENTERS = [468, 473]; // brightest pupil dots
 const CDN =
   "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.16/wasm";
 const MODEL =
@@ -18,8 +23,9 @@ export function FaceMesh() {
   );
   const containerRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
+  const irisRef = useRef<SVGGElement>(null);
 
-  // Mouse parallax / 3D tilt
+  // Mouse parallax / 3D tilt + iris gaze tracking
   useEffect(() => {
     const wrap = containerRef.current;
     const tilt = tiltRef.current;
@@ -29,17 +35,31 @@ export function FaceMesh() {
       ty = 0;
     let rx = 0,
       ry = 0;
+    let gx = 0,
+      gy = 0;
+    let gxCurrent = 0,
+      gyCurrent = 0;
 
     const onMove = (e: PointerEvent) => {
       const dx = e.clientX / window.innerWidth - 0.5;
       const dy = e.clientY / window.innerHeight - 0.5;
-      tx = dx * 16; // rotateY range
-      ty = -dy * 10; // rotateX range
+      tx = dx * 16;
+      ty = -dy * 10;
+      // gaze offset in viewBox units (px in mesh space)
+      // mesh.w is generally 1024–2048, so 8–14 looks like a glance
+      gx = dx * 14;
+      gy = dy * 14;
     };
     const tick = () => {
       rx += (ty - rx) * 0.04;
       ry += (tx - ry) * 0.04;
+      gxCurrent += (gx - gxCurrent) * 0.08;
+      gyCurrent += (gy - gyCurrent) * 0.08;
       tilt.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      const iris = irisRef.current;
+      if (iris) {
+        iris.style.transform = `translate(${gxCurrent}px, ${gyCurrent}px)`;
+      }
       raf = requestAnimationFrame(tick);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -48,7 +68,7 @@ export function FaceMesh() {
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
     };
-  }, []);
+  }, [mesh]);
 
   // Compute / load the mesh
   useEffect(() => {
@@ -124,8 +144,6 @@ export function FaceMesh() {
           );
         }
       } catch (e) {
-        // Common causes: CDN blocked (jsdelivr/google), no GPU, no face in image.
-        // Fallback is the blurred portrait silhouette + sodium aura.
         if (process.env.NODE_ENV === "development") {
           const msg =
             e instanceof Error
@@ -198,24 +216,51 @@ export function FaceMesh() {
               }}
               aria-label="Portrait mesh of Amir, 478 landmark points"
             >
+              {/* Static mesh — bone-colored points */}
               {mesh.points.map((p, i) => {
-                const active = i === ACTIVE_INDEX;
-                const depth = (p.z ?? 0) * mesh.w; // pseudo z-darken by depth
-                const opacity = active
-                  ? 1
-                  : Math.max(0.42, Math.min(0.95, 0.78 - depth * 1.4));
+                if (IRIS_INDICES.has(i)) return null;
+                const depth = (p.z ?? 0) * mesh.w;
+                const opacity = Math.max(
+                  0.42,
+                  Math.min(0.95, 0.78 - depth * 1.4),
+                );
                 return (
                   <circle
                     key={i}
                     cx={p.x * mesh.w}
                     cy={p.y * mesh.h}
-                    r={active ? 5.5 : 1.7}
-                    fill={active ? "var(--color-sodium)" : "var(--color-bone)"}
+                    r={1.7}
+                    fill="var(--color-bone)"
                     opacity={opacity}
-                    className={active ? "glow-sodium" : undefined}
                   />
                 );
               })}
+
+              {/* Iris — gaze-tracking sodium group */}
+              <g
+                ref={irisRef}
+                style={{
+                  transition: "filter 700ms var(--ease-out-soft)",
+                  willChange: "transform",
+                }}
+              >
+                {Array.from(IRIS_INDICES).map((i) => {
+                  const p = mesh.points[i];
+                  if (!p) return null;
+                  const isCenter = IRIS_CENTERS.includes(i);
+                  return (
+                    <circle
+                      key={i}
+                      cx={p.x * mesh.w}
+                      cy={p.y * mesh.h}
+                      r={isCenter ? 5.5 : 2.6}
+                      fill="var(--color-sodium)"
+                      opacity={isCenter ? 1 : 0.85}
+                      className={isCenter ? "glow-sodium" : undefined}
+                    />
+                  );
+                })}
+              </g>
             </svg>
           </div>
         )}

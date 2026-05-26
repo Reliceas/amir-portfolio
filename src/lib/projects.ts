@@ -26,6 +26,7 @@ export type ProjectRaw = ProjectMeta & {
   client: Localized;
   scope: Localized;
   brief: Localized;
+  pull: Localized;
   problem: Localized;
   approach: LocalizedList;
   outcome: LocalizedOutcome;
@@ -40,6 +41,7 @@ export type Project = ProjectMeta & {
   client: string;
   scope: string;
   brief: string;
+  pull: string;
   problem: string;
   approach: string[];
   outcome: { label: string; value: string }[];
@@ -83,6 +85,10 @@ export const projects: ProjectRaw[] = [
     brief: {
       en: "A family-run implantology practice asked for a website that did not look like every other clinic in the city. The brief: read like a serious magazine, not a sales page.",
       ru: "Семейная имплантологическая клиника попросила сайт, не похожий на остальные клиники города. Бриф: читаться как серьёзный журнал, а не как лендинг продаж.",
+    },
+    pull: {
+      en: "Authority through restraint, not loudness.",
+      ru: "Авторитет рождается из сдержанности, а не громкости.",
     },
     problem: {
       en: "Dental sites in Kazakhstan are dense, blue and loud. The clinic needed authority and quiet confidence — without paying for a Webflow template that everyone else already had.",
@@ -164,6 +170,10 @@ export const projects: ProjectRaw[] = [
       en: "Every looksmaxxing app on the App Store is in English and locked to iOS. The Russian-speaking internet has none. So I built one — for the web, runnable on any phone, in Russian.",
       ru: "Все looksmaxxing-приложения в App Store на английском и заперты в iOS. Для русскоязычного интернета такого нет. Поэтому я сделал своё — на вебе, с любого телефона, на русском.",
     },
+    pull: {
+      en: "Cheaper than the App Store, faster than a server.",
+      ru: "Дешевле App Store, быстрее любого сервера.",
+    },
     problem: {
       en: "Competitors charge $4–10 per scan and lock everything behind a paywall. Building a face-rating model from scratch is expensive. I needed an analyzer that runs without a server.",
       ru: "Конкуренты берут $4–10 за один скан и закрывают всё за пейволом. Обучать модель оценки лица с нуля — дорого. Нужен был анализатор, работающий без сервера.",
@@ -243,6 +253,10 @@ export const projects: ProjectRaw[] = [
       en: "Splitwise is heavy, Telegram is where the trip group-chat actually lives. SplitMate is a one-screen, three-tap settlement app that lives inside the conversation.",
       ru: "Splitwise тяжёлый, а групповой чат поездки на самом деле живёт в Telegram. SplitMate — приложение в один экран и три тапа, которое живёт прямо внутри разговора.",
     },
+    pull: {
+      en: "A graph problem, solved in three taps and a copy-to-chat.",
+      ru: "Графовая задача, решаемая в три тапа и одно копирование в чат.",
+    },
     problem: {
       en: "When five friends share a holiday, calculating who owes whom is a graph problem nobody wants to solve manually. And nobody wants to leave Telegram to do it.",
       ru: "Когда пятеро друзей делят отпуск, расчёт «кто кому должен» — это графовая задача, которую никто не хочет решать вручную. И никто не хочет ради этого выходить из Telegram.",
@@ -316,6 +330,10 @@ export const projects: ProjectRaw[] = [
       en: "A pure-browser face analyzer with no Python, no server, no install. Drop a photo, get nine geometric measurements plus blendshapes. Lives as a Pinokio app on your own machine.",
       ru: "Браузерный анализатор лица без Python, сервера и установки. Кидаешь фото — получаешь девять геометрических метрик плюс блендшейпы. Живёт как Pinokio-приложение на твоей машине.",
     },
+    pull: {
+      en: "Zero servers, zero installs, nine honest metrics.",
+      ru: "Ноль серверов, ноль установок, девять честных метрик.",
+    },
     problem: {
       en: "I started with Python, Gradio and DeepFace — the install took an hour and InsightFace needed MSVC. The pivot: a single HTML file with MediaPipe over CDN. Install became instant.",
       ru: "Начинал с Python, Gradio и DeepFace — установка занимала час, а InsightFace требовал MSVC. Pivot: один HTML-файл с MediaPipe через CDN. Установка стала мгновенной.",
@@ -372,6 +390,7 @@ export function localizeProject(p: ProjectRaw, lang: Lang): Project {
     client: p.client[lang],
     scope: p.scope[lang],
     brief: p.brief[lang],
+    pull: p.pull[lang],
     problem: p.problem[lang],
     approach: p.approach[lang],
     outcome: p.outcome.map((o) => ({

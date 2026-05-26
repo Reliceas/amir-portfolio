@@ -58,6 +58,21 @@ export default async function CaseStudyPage({
         nextHref={`/work/${next.slug}`}
       />
 
+      {/* Editorial margin running header — book-spine label */}
+      <div
+        aria-hidden
+        className="hidden md:block fixed left-3 top-1/2 z-30 pointer-events-none origin-left select-none"
+        style={{
+          transform: "rotate(-90deg) translate(-50%, 0)",
+          transformOrigin: "left center",
+        }}
+      >
+        <div className="font-mono uppercase tracking-[0.3em] text-[10px] text-bone-mute whitespace-nowrap">
+          Amir Mauaia &nbsp;·&nbsp; № {project.no} &nbsp;·&nbsp;{" "}
+          {project.title}
+        </div>
+      </div>
+
       {/* ── COVER — typographic spread ─────────────────────────────── */}
       <section className="relative min-h-svh flex flex-col px-5 md:px-10 pt-8 md:pt-12 pb-12 md:pb-16 overflow-hidden">
         {/* Top meta */}
@@ -165,7 +180,7 @@ export default async function CaseStudyPage({
         />
       </section>
 
-      {/* ── BRIEF — generous spacing, big pull ──────────────────────── */}
+      {/* ── BRIEF — drop cap, magazine-feel ─────────────────────────── */}
       <section className="px-5 md:px-10 py-24 md:py-44">
         <div className="editorial-grid">
           <div className="col-span-12 md:col-span-2 label pt-3" data-reveal="up">
@@ -176,7 +191,7 @@ export default async function CaseStudyPage({
             data-reveal="up"
             style={{ ["--d" as never]: "120ms" }}
           >
-            <p className="font-display text-[clamp(1.6rem,3vw,3.25rem)] leading-[1.12] tracking-[-0.015em]">
+            <p className="font-display text-[clamp(1.6rem,3vw,3.25rem)] leading-[1.12] tracking-[-0.015em] drop-cap">
               {project.brief}
             </p>
           </div>
@@ -199,6 +214,44 @@ export default async function CaseStudyPage({
             <p className="text-bone text-lg md:text-2xl leading-[1.45] max-w-2xl">
               {project.problem}
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── PULL QUOTE — editorial breath between sections ──────────── */}
+      <section className="relative px-5 md:px-10 py-24 md:py-40 overflow-hidden">
+        <div
+          aria-hidden
+          className="absolute pointer-events-none inset-0"
+          style={{
+            background:
+              "radial-gradient(60% 60% at 50% 50%, rgba(240,200,67,0.07), transparent 70%)",
+          }}
+        />
+        <div className="relative editorial-grid">
+          <div
+            className="col-span-12 md:col-span-10 md:col-start-2"
+            data-reveal="up"
+          >
+            <div className="flex items-start gap-4 md:gap-8">
+              <span
+                aria-hidden
+                className="font-display text-sodium leading-none select-none"
+                style={{ fontSize: "clamp(4rem, 9vw, 9rem)" }}
+              >
+                “
+              </span>
+              <blockquote
+                className="font-display italic text-bone leading-[1.05] tracking-[-0.015em] flex-1 pt-2 md:pt-4"
+                style={{ fontSize: "clamp(2rem, 5.4vw, 5.5rem)" }}
+              >
+                {project.pull}
+              </blockquote>
+            </div>
+            <div className="mt-8 md:mt-12 flex items-center gap-3 label text-bone-mute pl-1">
+              <span className="block h-px w-12 bg-bone-mute" />
+              {t.case.pullSource}
+            </div>
           </div>
         </div>
       </section>

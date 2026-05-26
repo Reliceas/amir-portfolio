@@ -117,6 +117,25 @@
     }
   }
 
+  /* Editorial drop cap — large italic first letter, sodium accent */
+  .drop-cap::first-letter {
+    font-family: var(--font-serif), serif;
+    font-style: italic;
+    color: var(--color-sodium);
+    float: left;
+    font-size: 5.4em;
+    line-height: 0.78;
+    padding-right: 0.08em;
+    padding-top: 0.04em;
+    margin-bottom: -0.08em;
+    text-shadow: 0 0 26px rgba(240, 200, 67, 0.18);
+  }
+  @media (max-width: 768px) {
+    .drop-cap::first-letter {
+      font-size: 4.2em;
+    }
+  }
+
   /* Ambient radial glow behind hero */
   .sodium-aura {
     position: absolute;

@@ -5,8 +5,38 @@ type Props = { lang: Lang };
 export function Manifest({ lang }: Props) {
   const t = dict[lang];
   return (
-    <section className="px-5 md:px-10 py-20 md:py-40">
-      <div className="editorial-grid">
+    <section className="relative px-5 md:px-10 py-20 md:py-40 overflow-hidden">
+      {/* Editorial watermark — gigantic outlined ampersand */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute select-none font-display italic text-outline whitespace-nowrap leading-none"
+        style={{
+          right: "-4vw",
+          top: "8%",
+          fontSize: "clamp(20rem, 42vw, 60rem)",
+          letterSpacing: "-0.06em",
+          opacity: 0.55,
+          mixBlendMode: "screen",
+        }}
+      >
+        &amp;
+      </div>
+
+      {/* Faint sodium glow grounding the glyph */}
+      <div
+        aria-hidden
+        className="absolute pointer-events-none"
+        style={{
+          right: "-8vw",
+          top: "20%",
+          width: "70vw",
+          height: "70vw",
+          background:
+            "radial-gradient(closest-side, rgba(240,200,67,0.10), transparent 70%)",
+        }}
+      />
+
+      <div className="relative editorial-grid">
         <div className="col-span-12 md:col-span-2 label pt-3" data-reveal="up">
           {t.manifest.label}
         </div>

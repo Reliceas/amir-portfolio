@@ -52,7 +52,7 @@ export function Contact({ lang }: Props) {
             </span>
           </h3>
 
-          <ul className="mt-14 md:mt-20 divide-y divide-bone-mute/30 border-t border-b border-bone-mute/30">
+          <ul className="mt-14 md:mt-20 divide-y divide-bone-mute/30 border-t border-bone-mute/30">
             {channels.map((c, i) => (
               <li
                 key={c.label}
@@ -85,6 +85,30 @@ export function Contact({ lang }: Props) {
               </li>
             ))}
           </ul>
+
+          {/* Hand-signed sign-off — closes the letter */}
+          <div
+            className="mt-14 md:mt-24 flex flex-col items-end gap-2 md:gap-3 pr-2 md:pr-6"
+            data-reveal="up"
+            style={{ ["--d" as never]: "360ms" }}
+          >
+            <span className="font-display italic text-bone-dim text-base md:text-lg leading-none">
+              {t.contact.signOff}
+            </span>
+            <span
+              className="font-display italic text-bone leading-none"
+              style={{
+                fontSize: "clamp(2.5rem, 6vw, 5.5rem)",
+                textShadow: "0 0 24px rgba(240,200,67,0.08)",
+              }}
+            >
+              {t.contact.signature.slice(0, -1)}
+              <span className="text-sodium not-italic">
+                {t.contact.signature.slice(-1)}
+              </span>
+            </span>
+            <span className="block h-px w-40 bg-bone-mute mt-2" />
+          </div>
         </div>
       </div>
     </section>

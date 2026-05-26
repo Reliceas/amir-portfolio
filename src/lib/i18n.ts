@@ -64,6 +64,8 @@ export const dict: Record<Lang, Dict> = {
     contact: {
       label: "let us correspond",
       title: { a: "Write me", b: "a letter" },
+      signOff: "Sincerely,",
+      signature: "Amir.",
     },
     footer: {
       located: "located in",
@@ -114,6 +116,7 @@ export const dict: Record<Lang, Dict> = {
       inStudio: "in studio",
       placeholder: "no screenshots — by design",
       placeholderNote: "this folio reads, it doesn't perform",
+      pullSource: "from the working notes",
     },
     notFound: {
       no: "§ 404",
@@ -185,6 +188,8 @@ export const dict: Record<Lang, Dict> = {
     contact: {
       label: "пишите письма",
       title: { a: "Напиши мне", b: "письмо" },
+      signOff: "Искренне ваш,",
+      signature: "Амир.",
     },
     footer: {
       located: "местонахождение",
@@ -235,6 +240,7 @@ export const dict: Record<Lang, Dict> = {
       inStudio: "в студии",
       placeholder: "без скриншотов — намеренно",
       placeholderNote: "это том, который читают, а не пролистывают",
+      pullSource: "из рабочих заметок",
     },
     notFound: {
       no: "§ 404",
@@ -294,6 +300,8 @@ export type Dict = {
   contact: {
     label: string;
     title: { a: string; b: string };
+    signOff: string;
+    signature: string;
   };
   footer: {
     located: string;
@@ -333,6 +341,7 @@ export type Dict = {
     inStudio: string;
     placeholder: string;
     placeholderNote: string;
+    pullSource: string;
   };
   notFound: {
     no: string;
