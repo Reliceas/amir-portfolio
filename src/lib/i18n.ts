@@ -117,6 +117,7 @@ export const dict: Record<Lang, Dict> = {
       placeholder: "no screenshots — by design",
       placeholderNote: "this folio reads, it doesn't perform",
       pullSource: "from the working notes",
+      viewHint: "view entry",
     },
     notFound: {
       no: "§ 404",
@@ -241,6 +242,7 @@ export const dict: Record<Lang, Dict> = {
       placeholder: "без скриншотов — намеренно",
       placeholderNote: "это том, который читают, а не пролистывают",
       pullSource: "из рабочих заметок",
+      viewHint: "открыть",
     },
     notFound: {
       no: "§ 404",
@@ -342,6 +344,7 @@ export type Dict = {
     placeholder: string;
     placeholderNote: string;
     pullSource: string;
+    viewHint: string;
   };
   notFound: {
     no: string;

@@ -112,7 +112,7 @@ function LocalClock({ label }: { label: string }) {
 
   return (
     <div className="label flex items-center gap-2 pt-4">
-      <span className="block h-1.5 w-1.5 rounded-full bg-sodium glow-sodium" />
+      <span className="block h-1.5 w-1.5 rounded-full bg-sodium glow-sodium pulse-sodium" />
       <span suppressHydrationWarning>
         {label} · {time ?? "––:––"} GMT+5
       </span>

@@ -70,6 +70,44 @@
     font-family: var(--font-mono);
   }
 
+  /* Animated wipe-in underline for links — sodium tail from the left */
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.15em;
+    height: 1px;
+    background: var(--color-sodium);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 600ms var(--ease-out-soft);
+  }
+  .link-underline:hover::after,
+  .group:hover .link-underline::after {
+    transform: scaleX(1);
+  }
+
+  /* Slow sodium-dot pulse used in status indicators */
+  .pulse-sodium {
+    animation: pulse-sodium 2.6s var(--ease-in-out-soft) infinite;
+  }
+  @keyframes pulse-sodium {
+    0%,
+    100% {
+      opacity: 0.6;
+      filter: drop-shadow(0 0 4px rgba(240, 200, 67, 0.4));
+    }
+    50% {
+      opacity: 1;
+      filter: drop-shadow(0 0 10px rgba(240, 200, 67, 0.7));
+    }
+  }
+
   /* Editorial caption — small caps style numerics */
   .label {
     font-family: var(--font-mono);
@@ -169,15 +207,15 @@
   --d: 0ms;
   opacity: 0;
   transition:
-    opacity 1.1s var(--ease-out-soft) var(--d),
-    transform 1.1s var(--ease-out-soft) var(--d),
-    clip-path 1.1s var(--ease-out-soft) var(--d),
-    -webkit-clip-path 1.1s var(--ease-out-soft) var(--d);
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--d),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--d),
+    clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--d),
+    -webkit-clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--d);
   will-change: opacity, transform, clip-path;
 }
 
 [data-reveal="up"] {
-  transform: translateY(3rem);
+  transform: translateY(2rem);
 }
 [data-reveal="up"][data-revealed="true"] {
   opacity: 1;
@@ -255,6 +293,27 @@
 .mesh-breathing {
   transform-origin: 50% 50%;
   animation: breath 7s var(--ease-in-out-soft) infinite;
+}
+
+/* Scroll-indicator dot — travels down a hairline once per cycle */
+@keyframes scroll-dot {
+  0% {
+    transform: translate(-50%, -120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, 240%);
+    opacity: 0;
+  }
+}
+.scroll-dot {
+  animation: scroll-dot 2.4s var(--ease-in-out-soft) infinite;
 }
 
 .rise {

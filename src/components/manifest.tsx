@@ -5,7 +5,7 @@ type Props = { lang: Lang };
 export function Manifest({ lang }: Props) {
   const t = dict[lang];
   return (
-    <section className="relative px-5 md:px-10 py-20 md:py-40 overflow-hidden">
+    <section className="relative px-5 md:px-10 py-16 md:py-40 overflow-hidden">
       {/* Editorial watermark — gigantic outlined ampersand */}
       <div
         aria-hidden

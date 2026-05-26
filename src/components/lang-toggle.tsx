@@ -18,26 +18,24 @@ export function LangToggle({ current }: Props) {
 
   return (
     <div
-      className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] uppercase select-none"
+      className="inline-flex items-center font-mono text-[10px] tracking-[0.24em] uppercase select-none border border-bone-mute/30 rounded-sm overflow-hidden"
       role="group"
       aria-label="Language"
     >
-      {LANGS.map((l, i) => (
-        <span key={l} className="flex items-center">
-          {i > 0 && <span className="text-bone-mute mx-1.5">·</span>}
-          <button
-            type="button"
-            onClick={() => setLang(l)}
-            aria-pressed={current === l}
-            className={
-              current === l
-                ? "text-sodium"
-                : "text-bone-mute hover:text-bone transition-colors cursor-pointer"
-            }
-          >
-            {l}
-          </button>
-        </span>
+      {LANGS.map((l) => (
+        <button
+          key={l}
+          type="button"
+          onClick={() => setLang(l)}
+          aria-pressed={current === l}
+          className={
+            current === l
+              ? "px-2 py-1 bg-bone text-ink"
+              : "px-2 py-1 text-bone-mute hover:text-bone transition-colors cursor-pointer"
+          }
+        >
+          {l}
+        </button>
       ))}
     </div>
   );

@@ -8,9 +8,19 @@ export function Hero({ lang }: Props) {
   const t = dict[lang];
   return (
     <section className="relative min-h-svh w-full overflow-hidden">
+      {/* Soft bottom vignette — fades hero into the rest of the page */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 md:h-48 z-[1]"
+        style={{
+          background:
+            "linear-gradient(180deg, transparent 0%, var(--color-ink) 100%)",
+        }}
+      />
+
       {/* Corner meta — minimal */}
       <div className="absolute top-5 left-5 md:top-8 md:left-10 z-30 label flex items-center gap-2 fade-in">
-        <span className="h-1.5 w-1.5 rounded-full bg-sodium glow-sodium" />
+        <span className="h-1.5 w-1.5 rounded-full bg-sodium glow-sodium pulse-sodium" />
         {t.hero.cornerLocation}
       </div>
       <div
@@ -67,10 +77,16 @@ export function Hero({ lang }: Props) {
           {t.hero.tagline.body}
         </p>
 
-        <span className="label flex items-center gap-3">
-          {t.nav.scroll}
-          <span className="block h-px w-10 bg-bone-mute" />
-        </span>
+        {/* Scroll indicator — vertical hairline with travelling dot */}
+        <div className="flex flex-col items-center gap-2 select-none">
+          <span className="label text-bone-mute">{t.nav.scroll}</span>
+          <span
+            aria-hidden
+            className="relative block w-px h-10 bg-bone-mute/40 overflow-hidden"
+          >
+            <span className="absolute top-0 left-1/2 -translate-x-1/2 block w-[3px] h-[3px] rounded-full bg-sodium scroll-dot" />
+          </span>
+        </div>
       </div>
     </section>
   );

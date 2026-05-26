@@ -25,8 +25,10 @@ function EntryChampion({ project, t }: EntryProps) {
     <Link
       href={`/work/${project.slug}`}
       data-reveal="up"
-      className="group relative block px-5 md:px-10 pt-20 md:pt-36 pb-16 md:pb-24 border-b border-bone-mute/30"
+      className="group relative block px-5 md:px-10 pt-16 md:pt-36 pb-14 md:pb-24 border-b border-bone-mute/30"
     >
+      <ViewBadge label={t.case.viewHint} />
+
       <div className="editorial-grid items-end gap-y-8">
         <div className="col-span-12 md:col-span-2 label">
           № {project.no}
@@ -63,8 +65,9 @@ function EntryDuet({ project, t }: EntryProps) {
     <Link
       href={`/work/${project.slug}`}
       data-reveal="up"
-      className="group relative block px-5 md:px-10 pt-20 md:pt-32 pb-16 md:pb-24 border-b border-bone-mute/30"
+      className="group relative block px-5 md:px-10 pt-16 md:pt-32 pb-14 md:pb-24 border-b border-bone-mute/30"
     >
+      <ViewBadge label={t.case.viewHint} />
       <div className="editorial-grid items-stretch gap-y-8">
         <div className="col-span-12 md:col-span-5 relative">
           <div
@@ -122,8 +125,9 @@ function EntryIntermezzo({ project, t }: EntryProps) {
     <Link
       href={`/work/${project.slug}`}
       data-reveal="up"
-      className="group relative block px-5 md:px-10 py-20 md:py-32 border-b border-bone-mute/30 bg-[#13131a]"
+      className="group relative block px-5 md:px-10 py-16 md:py-32 border-b border-bone-mute/30 bg-[#13131a]"
     >
+      <ViewBadge label={t.case.viewHint} />
       <div className="editorial-grid items-baseline gap-y-6">
         <div className="col-span-12 md:col-span-3 label">
           № {project.no}
@@ -159,8 +163,9 @@ function EntryFinale({ project, t }: EntryProps) {
     <Link
       href={`/work/${project.slug}`}
       data-reveal="up"
-      className="group relative block px-5 md:px-10 pt-24 md:pt-40 pb-24 md:pb-40 overflow-hidden"
+      className="group relative block px-5 md:px-10 pt-20 md:pt-40 pb-20 md:pb-40 overflow-hidden"
     >
+      <ViewBadge label={t.case.viewHint} />
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none opacity-50 transition-opacity duration-700 group-hover:opacity-100"
@@ -221,5 +226,21 @@ function ProgressRule() {
       <span className="absolute inset-y-0 left-0 right-0 bg-bone-mute/30" />
       <span className="absolute inset-y-0 left-0 w-0 bg-sodium transition-[width] duration-[900ms] ease-[var(--ease-out-soft)] group-hover:w-full" />
     </div>
+  );
+}
+
+/**
+ * Small "view" badge in the top-right corner of a project entry —
+ * fades and slides in on hover. Quiet on idle, decisive on hover.
+ */
+function ViewBadge({ label }: { label: string }) {
+  return (
+    <span
+      aria-hidden
+      className="absolute top-5 right-5 md:top-8 md:right-10 z-10 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-bone-mute opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-[var(--ease-out-soft)] group-hover:text-sodium"
+    >
+      {label}
+      <span aria-hidden>↗</span>
+    </span>
   );
 }

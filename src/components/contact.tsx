@@ -23,7 +23,7 @@ type Props = { lang: Lang };
 export function Contact({ lang }: Props) {
   const t = dict[lang];
   return (
-    <section className="px-5 md:px-10 py-20 md:py-40 relative overflow-hidden">
+    <section className="px-5 md:px-10 py-16 md:py-40 relative overflow-hidden">
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none"

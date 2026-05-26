@@ -4,6 +4,7 @@ import { ProjectIndex } from "@/components/project-index";
 import { Manifest } from "@/components/manifest";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
+import { SectionPunctuation } from "@/components/section-punctuation";
 import { dict } from "@/lib/i18n";
 import { getServerLang } from "@/lib/i18n-server";
 
@@ -21,12 +22,16 @@ export default async function HomePage() {
       />
       <ProjectIndex lang={lang} />
 
+      <SectionPunctuation />
+
       <SectionHeader
         no={t.section02.number}
         title={t.section.manifest.title}
         subtitle={t.section.manifest.subtitle}
       />
       <Manifest lang={lang} />
+
+      <SectionPunctuation />
 
       <SectionHeader no={t.section03.number} title={t.section.contact.title} />
       <Contact lang={lang} />

@@ -79,9 +79,10 @@ export default async function CaseStudyPage({
         <div className="flex items-start justify-between gap-4 fade-in">
           <Link
             href="/"
-            className="label inline-flex items-center gap-2 hover:text-sodium transition-colors"
+            className="label inline-flex items-center gap-2 hover:text-sodium transition-colors group"
           >
-            <span className="font-mono">←</span> {t.nav.back}
+            <span className="font-mono">←</span>{" "}
+            <span className="link-underline">{t.nav.back}</span>
           </Link>
           <div className="flex items-start gap-5">
             <LangToggle current={lang} />
@@ -388,11 +389,16 @@ function RuleDivider({ align }: { align: "left" | "right" | "full" }) {
     full: "w-full",
   };
   return (
-    <div className="px-5 md:px-10">
+    <div className="relative px-5 md:px-10">
       <div
-        className={`h-px ${widths[align]} bg-bone-mute/40`}
+        className={`relative h-px ${widths[align]} bg-bone-mute/40`}
         data-reveal="scaleX"
-      />
+      >
+        <span
+          aria-hidden
+          className="absolute -top-[2px] left-1/2 -translate-x-1/2 block h-[5px] w-[5px] rounded-full bg-sodium/80"
+        />
+      </div>
     </div>
   );
 }
