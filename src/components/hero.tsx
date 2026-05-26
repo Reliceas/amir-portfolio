@@ -1,18 +1,24 @@
 import { FaceMesh } from "./face-mesh";
+import { LangToggle } from "./lang-toggle";
+import { dict, type Lang } from "@/lib/i18n";
 
-export function Hero() {
+type Props = { lang: Lang };
+
+export function Hero({ lang }: Props) {
+  const t = dict[lang];
   return (
     <section className="relative min-h-svh w-full overflow-hidden">
       {/* Corner meta — minimal */}
       <div className="absolute top-5 left-5 md:top-8 md:left-10 z-30 label flex items-center gap-2 fade-in">
         <span className="h-1.5 w-1.5 rounded-full bg-sodium glow-sodium" />
-        Astana · KZ
+        {t.hero.cornerLocation}
       </div>
       <div
-        className="absolute top-5 right-5 md:top-8 md:right-10 z-30 label fade-in"
+        className="absolute top-5 right-5 md:top-8 md:right-10 z-30 fade-in flex items-center gap-5"
         style={{ animationDelay: "120ms" }}
       >
-        MMXXVI
+        <LangToggle current={lang} />
+        <span className="label">MMXXVI</span>
       </div>
 
       {/* Composition: name — face — name */}
@@ -56,14 +62,13 @@ export function Hero() {
       >
         <p className="text-[13px] md:text-sm leading-snug text-bone-dim max-w-[20rem] md:max-w-sm">
           <span className="font-display italic text-bone">
-            Designer–developer
-          </span>{" "}
-          working at the intersection of consumer AI, editorial typography and
-          craft.
+            {t.hero.tagline.prefix}
+          </span>
+          {t.hero.tagline.body}
         </p>
 
         <span className="label flex items-center gap-3">
-          scroll
+          {t.nav.scroll}
           <span className="block h-px w-10 bg-bone-mute" />
         </span>
       </div>

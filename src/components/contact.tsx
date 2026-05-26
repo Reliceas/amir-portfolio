@@ -1,3 +1,5 @@
+import { dict, type Lang } from "@/lib/i18n";
+
 const channels = [
   {
     label: "email",
@@ -16,7 +18,10 @@ const channels = [
   },
 ];
 
-export function Contact() {
+type Props = { lang: Lang };
+
+export function Contact({ lang }: Props) {
+  const t = dict[lang];
   return (
     <section className="px-5 md:px-10 py-20 md:py-40 relative overflow-hidden">
       <div
@@ -32,7 +37,7 @@ export function Contact() {
           className="col-span-12 md:col-span-3 label pt-3"
           data-reveal="up"
         >
-          let us correspond
+          {t.contact.label}
         </div>
         <div
           className="col-span-12 md:col-span-8 md:col-start-4 mt-6 md:mt-0"
@@ -40,9 +45,10 @@ export function Contact() {
           style={{ ["--d" as never]: "120ms" }}
         >
           <h3 className="font-display text-[clamp(3rem,11vw,11rem)] leading-[0.86] tracking-[-0.03em]">
-            <span className="block">Write me</span>
+            <span className="block">{t.contact.title.a}</span>
             <span className="block italic">
-              a letter<span className="not-italic text-sodium">.</span>
+              {t.contact.title.b}
+              <span className="not-italic text-sodium">.</span>
             </span>
           </h3>
 

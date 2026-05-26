@@ -4,30 +4,34 @@ import { ProjectIndex } from "@/components/project-index";
 import { Manifest } from "@/components/manifest";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
+import { dict } from "@/lib/i18n";
+import { getServerLang } from "@/lib/i18n-server";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const lang = await getServerLang();
+  const t = dict[lang];
   return (
     <main className="flex-1">
-      <Hero />
+      <Hero lang={lang} />
 
       <SectionHeader
-        no="01"
-        title="Selected Work."
-        subtitle="Four entries. Each a small, complete answer to a private question — from a clinical website that reads like a magazine, to a face-rating app that talks to the Russian-speaking internet."
+        no={t.section01.number}
+        title={t.section.work.title}
+        subtitle={t.section.work.subtitle}
       />
-      <ProjectIndex />
+      <ProjectIndex lang={lang} />
 
       <SectionHeader
-        no="02"
-        title="Manifest."
-        subtitle="A short paragraph in lieu of a CV. The longer version is best read over coffee."
+        no={t.section02.number}
+        title={t.section.manifest.title}
+        subtitle={t.section.manifest.subtitle}
       />
-      <Manifest />
+      <Manifest lang={lang} />
 
-      <SectionHeader no="03" title="Contact." />
-      <Contact />
+      <SectionHeader no={t.section03.number} title={t.section.contact.title} />
+      <Contact lang={lang} />
 
-      <Footer />
+      <Footer lang={lang} />
     </main>
   );
 }

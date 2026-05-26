@@ -1,23 +1,26 @@
 import Link from "next/link";
-import { projects, type ProjectFull } from "@/lib/projects";
+import { getProjects, type Project } from "@/lib/projects";
+import { dict, type Lang } from "@/lib/i18n";
 
-const [P1, P2, P3, P4] = projects;
+type Props = { lang: Lang };
 
-export function ProjectIndex() {
+export function ProjectIndex({ lang }: Props) {
+  const [P1, P2, P3, P4] = getProjects(lang);
+  const t = dict[lang];
   return (
     <section className="relative">
-      <EntryChampion project={P1} />
-      <EntryDuet project={P2} />
-      <EntryIntermezzo project={P3} />
-      <EntryFinale project={P4} />
+      <EntryChampion project={P1} t={t} />
+      <EntryDuet project={P2} t={t} />
+      <EntryIntermezzo project={P3} t={t} />
+      <EntryFinale project={P4} t={t} />
     </section>
   );
 }
 
-type EntryProps = { project: ProjectFull };
+type EntryProps = { project: Project; t: (typeof dict)["en"] };
 
 /* ── Entry 01 — Champion / full editorial spread ───────────────────────── */
-function EntryChampion({ project }: EntryProps) {
+function EntryChampion({ project, t }: EntryProps) {
   return (
     <Link
       href={`/work/${project.slug}`}
@@ -43,9 +46,9 @@ function EntryChampion({ project }: EntryProps) {
         </div>
 
         <div className="col-span-12 md:col-span-3 md:col-start-10 grid grid-cols-2 md:grid-cols-1 gap-y-5 gap-x-4 md:text-right">
-          <Stat k="year" v={project.year} />
-          <Stat k="role" v={project.role} />
-          <Stat k="stack" v={project.stack} />
+          <Stat k={t.case.year} v={project.year} />
+          <Stat k={t.case.role} v={project.role} />
+          <Stat k={t.case.stack} v={project.stack} />
         </div>
       </div>
 
@@ -55,7 +58,7 @@ function EntryChampion({ project }: EntryProps) {
 }
 
 /* ── Entry 02 — Duet / asymmetric two-column with swatch ───────────────── */
-function EntryDuet({ project }: EntryProps) {
+function EntryDuet({ project, t }: EntryProps) {
   return (
     <Link
       href={`/work/${project.slug}`}
@@ -99,10 +102,10 @@ function EntryDuet({ project }: EntryProps) {
               {project.subtitle}.
             </p>
             <div className="grid grid-cols-2 gap-x-6 gap-y-4 pt-4 border-t border-bone-mute/40">
-              <Stat k="year" v={project.year} />
-              <Stat k="role" v={project.role} />
-              <Stat k="stack" v={project.stack} />
-              <Stat k="status" v="shipped · live" />
+              <Stat k={t.case.year} v={project.year} />
+              <Stat k={t.case.role} v={project.role} />
+              <Stat k={t.case.stack} v={project.stack} />
+              <Stat k={t.case.status} v={t.case.shipped} />
             </div>
           </div>
         </div>
@@ -114,7 +117,7 @@ function EntryDuet({ project }: EntryProps) {
 }
 
 /* ── Entry 03 — Intermezzo / quiet italic footnote ─────────────────────── */
-function EntryIntermezzo({ project }: EntryProps) {
+function EntryIntermezzo({ project, t }: EntryProps) {
   return (
     <Link
       href={`/work/${project.slug}`}
@@ -135,14 +138,13 @@ function EntryIntermezzo({ project }: EntryProps) {
             <span className="not-italic text-sodium">.</span>
           </h3>
           <p className="mt-4 md:mt-6 text-bone-dim text-base md:text-lg max-w-prose">
-            {project.subtitle} — a one-screen settlement engine that lives
-            inside the Telegram conversation.
+            {project.subtitle}.
           </p>
         </div>
 
         <div className="col-span-12 md:col-span-3 grid grid-cols-2 md:grid-cols-1 gap-y-4 md:text-right pt-4 md:pt-0 border-t md:border-0 border-bone-mute/40">
-          <Stat k="role" v={project.role} />
-          <Stat k="stack" v="Telegram WebApp" />
+          <Stat k={t.case.role} v={project.role} />
+          <Stat k={t.case.stack} v="Telegram WebApp" />
         </div>
       </div>
 
@@ -152,7 +154,7 @@ function EntryIntermezzo({ project }: EntryProps) {
 }
 
 /* ── Entry 04 — Finale / outlined finale with sodium aura ──────────────── */
-function EntryFinale({ project }: EntryProps) {
+function EntryFinale({ project, t }: EntryProps) {
   return (
     <Link
       href={`/work/${project.slug}`}
@@ -174,9 +176,9 @@ function EntryFinale({ project }: EntryProps) {
             {project.subtitle}.
           </p>
           <div className="grid grid-cols-2 gap-y-4 gap-x-4">
-            <Stat k="year" v={project.year} />
-            <Stat k="role" v={project.role} />
-            <Stat k="stack" v={project.stack} />
+            <Stat k={t.case.year} v={project.year} />
+            <Stat k={t.case.role} v={project.role} />
+            <Stat k={t.case.stack} v={project.stack} />
           </div>
         </div>
 

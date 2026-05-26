@@ -1,17 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { dict, type Lang } from "@/lib/i18n";
 
-const tickerPhrases = [
-  "AVAILABLE FOR COMMISSIONS",
-  "ASTANA · KZ",
-  "MMXXVI",
-  "OPEN TO COLLABORATIONS",
-  "DESIGNING IN PUBLIC",
-  "TYPE — FACE — CODE",
-];
+type Props = { lang: Lang };
 
-export function Footer() {
+export function Footer({ lang }: Props) {
+  const t = dict[lang];
   return (
     <footer className="relative border-t border-bone-mute/30">
       {/* Marquee strip — calm, monochrome */}
@@ -19,7 +14,7 @@ export function Footer() {
         <div className="flex whitespace-nowrap animate-marquee will-change-transform py-4 md:py-5 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
           {Array.from({ length: 4 }).map((_, dup) => (
             <div key={dup} className="flex shrink-0 items-center gap-10 pr-10">
-              {tickerPhrases.map((phrase, i) => (
+              {t.footer.ticker.map((phrase, i) => (
                 <span key={`${dup}-${i}`} className="flex items-center gap-10">
                   <span className="font-display italic tracking-tight text-bone-dim text-xl md:text-2xl">
                     {phrase}
@@ -39,44 +34,51 @@ export function Footer() {
         <div className="editorial-grid items-start gap-y-12">
           {/* Location + live clock */}
           <div className="col-span-12 md:col-span-3 space-y-4">
-            <div className="label">located in</div>
+            <div className="label">{t.footer.located}</div>
             <div>
               <div className="font-display text-4xl md:text-5xl leading-none">
-                Astana<span className="text-sodium">,</span>
+                {t.footer.city}
+                <span className="text-sodium">,</span>
               </div>
               <div className="font-display italic text-bone-dim text-2xl md:text-3xl mt-1">
-                Kazakhstan.
+                {t.footer.country}
               </div>
             </div>
-            <LocalClock />
+            <LocalClock label={t.footer.time} />
           </div>
 
           {/* Colophon */}
           <div className="col-span-12 md:col-span-5 md:col-start-5 space-y-4">
-            <div className="label">colophon</div>
+            <div className="label">{t.footer.colophon}</div>
             <p className="text-bone-dim text-sm md:text-base leading-relaxed max-w-md">
-              Type set in{" "}
+              {t.footer.colophonBody.a}
               <span className="font-display italic text-bone">
-                Instrument Serif
-              </span>{" "}
-              and{" "}
-              <span className="text-bone">Manrope</span>; monospaced credits in{" "}
-              <span className="text-bone">JetBrains&nbsp;Mono</span>. Built with
-              Next.js&nbsp;16, animated by hand, deployed to Vercel. Grain by{" "}
-              <span className="font-mono text-bone">fractalNoise(0.9)</span>;
-              face mesh by{" "}
-              <span className="font-mono text-bone">@mediapipe/tasks-vision</span>.
+                {t.footer.colophonBody.serif}
+              </span>
+              {t.footer.colophonBody.b}
+              <span className="text-bone">{t.footer.colophonBody.sans}</span>
+              {t.footer.colophonBody.c}
+              <span className="text-bone">{t.footer.colophonBody.mono}</span>
+              {t.footer.colophonBody.d}
+              <span className="font-mono text-bone">
+                {t.footer.colophonBody.grain}
+              </span>
+              {t.footer.colophonBody.e}
+              <span className="font-mono text-bone">
+                {t.footer.colophonBody.mesh}
+              </span>
+              {t.footer.colophonBody.f}
             </p>
           </div>
 
           {/* Signature */}
           <div className="col-span-12 md:col-span-3 md:col-start-10 md:text-right space-y-4">
-            <div className="label">© MMXXVI</div>
+            <div className="label">{t.footer.signature.copyright}</div>
             <div className="font-display text-2xl md:text-3xl leading-tight">
-              Amir Mauaia
+              {t.footer.signature.name}
             </div>
             <div className="label text-bone-mute pt-6">
-              ✦ end of the volume ✦
+              {t.footer.signature.end}
             </div>
           </div>
         </div>
@@ -84,8 +86,8 @@ export function Footer() {
 
       {/* Edge meta */}
       <div className="px-5 md:px-10 pb-6 flex flex-wrap items-end justify-between gap-3 label text-bone-mute">
-        <span>v. 0.1.0 — biometric atelier</span>
-        <span>handmade · no templates</span>
+        <span>{t.footer.version}</span>
+        <span>{t.footer.handmade}</span>
       </div>
     </footer>
   );
@@ -98,7 +100,7 @@ const ASTANA_TIME_FMT = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Almaty",
 });
 
-function LocalClock() {
+function LocalClock({ label }: { label: string }) {
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
@@ -112,7 +114,7 @@ function LocalClock() {
     <div className="label flex items-center gap-2 pt-4">
       <span className="block h-1.5 w-1.5 rounded-full bg-sodium glow-sodium" />
       <span suppressHydrationWarning>
-        local time · {time ?? "––:––"} GMT+5
+        {label} · {time ?? "––:––"} GMT+5
       </span>
     </div>
   );

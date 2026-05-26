@@ -5,8 +5,13 @@ import {
   projects,
   getProject,
   getNextProject,
+  getPrevProject,
 } from "@/lib/projects";
 import { CurtainReveal } from "@/components/curtain-reveal";
+import { KeyboardNav } from "@/components/keyboard-nav";
+import { LangToggle } from "@/components/lang-toggle";
+import { dict } from "@/lib/i18n";
+import { getServerLang } from "@/lib/i18n-server";
 
 export async function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -18,7 +23,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const lang = await getServerLang();
+  const project = getProject(slug, lang);
   if (!project) return {};
   return {
     title: project.title,
@@ -32,9 +38,12 @@ export default async function CaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const lang = await getServerLang();
+  const project = getProject(slug, lang);
   if (!project) notFound();
-  const next = getNextProject(slug);
+  const next = getNextProject(slug, lang);
+  const prev = getPrevProject(slug, lang);
+  const t = dict[lang];
 
   /* Split title for typographic cover — handles multi-word names well */
   const parts = project.title.split(" ");
@@ -44,6 +53,10 @@ export default async function CaseStudyPage({
   return (
     <article className="flex-1">
       <CurtainReveal />
+      <KeyboardNav
+        prevHref={`/work/${prev.slug}`}
+        nextHref={`/work/${next.slug}`}
+      />
 
       {/* ── COVER — typographic spread ─────────────────────────────── */}
       <section className="relative min-h-svh flex flex-col px-5 md:px-10 pt-8 md:pt-12 pb-12 md:pb-16 overflow-hidden">
@@ -53,12 +66,15 @@ export default async function CaseStudyPage({
             href="/"
             className="label inline-flex items-center gap-2 hover:text-sodium transition-colors"
           >
-            <span className="font-mono">←</span> back to the index
+            <span className="font-mono">←</span> {t.nav.back}
           </Link>
-          <div className="text-right label">
-            № {project.no} · folio
-            <br />
-            <span className="text-bone-mute">{project.year}</span>
+          <div className="flex items-start gap-5">
+            <LangToggle current={lang} />
+            <div className="text-right label">
+              № {project.no} · {t.nav.folio}
+              <br />
+              <span className="text-bone-mute">{project.year}</span>
+            </div>
           </div>
         </div>
 
@@ -116,7 +132,7 @@ export default async function CaseStudyPage({
         >
           <div className="label flex items-center gap-3">
             <span className="block h-1.5 w-1.5 rounded-full bg-sodium glow-sodium" />
-            scroll for the brief
+            {t.nav.scrollBrief}
           </div>
           <div className="label text-right">{project.role}</div>
         </div>
@@ -125,22 +141,35 @@ export default async function CaseStudyPage({
       {/* ── META STRIP ─────────────────────────────────────────────── */}
       <section className="px-5 md:px-10">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-y-8 gap-x-6 md:gap-x-10 border-t border-b border-bone-mute/30 py-8 md:py-12">
-          <Meta k="client" v={project.client} />
-          <Meta k="year" v={project.year} />
-          <Meta k="role" v={project.role} />
-          <Meta k="stack" v={project.stack} />
+          <Meta k={t.case.client} v={project.client} />
+          <Meta k={t.case.year} v={project.year} />
+          <Meta k={t.case.role} v={project.role} />
+          <Meta k={t.case.stack} v={project.stack} />
           <Meta
-            k="status"
-            v={project.url ? "shipped · live" : "in studio"}
+            k={t.case.status}
+            v={project.url ? t.case.shipped : t.case.inStudio}
           />
         </div>
+      </section>
+
+      {/* ── PLATE — elegant placeholder visual ──────────────────────── */}
+      <section className="px-5 md:px-10 pt-16 md:pt-28 pb-8 md:pb-12">
+        <ProjectPlate
+          swatch={project.swatch}
+          swatchInk={project.swatchInk}
+          no={project.no}
+          title={project.title}
+          subtitle={project.subtitle}
+          plateLabel={t.case.placeholder}
+          plateNote={t.case.placeholderNote}
+        />
       </section>
 
       {/* ── BRIEF — generous spacing, big pull ──────────────────────── */}
       <section className="px-5 md:px-10 py-24 md:py-44">
         <div className="editorial-grid">
           <div className="col-span-12 md:col-span-2 label pt-3" data-reveal="up">
-            01 · the brief
+            01 · {t.case.brief}
           </div>
           <div
             className="col-span-12 md:col-span-9 md:col-start-3 mt-6 md:mt-0"
@@ -160,7 +189,7 @@ export default async function CaseStudyPage({
       <section className="px-5 md:px-10 py-16 md:py-28 bg-[#11111a]">
         <div className="editorial-grid">
           <div className="col-span-12 md:col-span-2 label pt-3" data-reveal="up">
-            02 · the problem
+            02 · {t.case.problem}
           </div>
           <div
             className="col-span-12 md:col-span-8 md:col-start-4 mt-4 md:mt-0"
@@ -180,7 +209,7 @@ export default async function CaseStudyPage({
       <section className="px-5 md:px-10 py-24 md:py-40">
         <div className="editorial-grid">
           <div className="col-span-12 md:col-span-2 label pt-3" data-reveal="up">
-            03 · approach
+            03 · {t.case.approach}
           </div>
           <ol className="col-span-12 md:col-span-9 md:col-start-3 mt-6 md:mt-0 space-y-10 md:space-y-14">
             {project.approach.map((step, i) => (
@@ -208,7 +237,7 @@ export default async function CaseStudyPage({
       <section className="px-5 md:px-10 py-24 md:py-40">
         <div className="editorial-grid">
           <div className="col-span-12 md:col-span-2 label pt-3" data-reveal="up">
-            04 · outcome
+            04 · {t.case.outcome}
           </div>
           <div className="col-span-12 md:col-span-9 md:col-start-3 mt-6 md:mt-0">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
@@ -220,7 +249,7 @@ export default async function CaseStudyPage({
                   style={{ ["--d" as never]: `${i * 110}ms` }}
                 >
                   <div className="label">{o.label}</div>
-                  <div className="font-display text-4xl md:text-6xl mt-3 leading-[0.9] tracking-[-0.02em]">
+                  <div className="font-display text-3xl md:text-5xl mt-3 leading-[0.95] tracking-[-0.02em]">
                     {o.value}
                   </div>
                 </div>
@@ -259,7 +288,7 @@ export default async function CaseStudyPage({
         <Link href={`/work/${next.slug}`} className="group block relative">
           <div className="editorial-grid items-end gap-y-6">
             <div className="col-span-12 md:col-span-3 label">
-              next entry · № {next.no}
+              {t.nav.next} · № {next.no}
             </div>
             <h2
               className="col-span-12 md:col-span-9 font-display leading-[0.85] tracking-[-0.035em] transition-[color,letter-spacing] duration-500 group-hover:text-sodium"
@@ -276,6 +305,13 @@ export default async function CaseStudyPage({
             <span className="absolute inset-y-0 left-0 w-0 bg-sodium transition-[width] duration-[900ms] ease-[var(--ease-out-soft)] group-hover:w-full" />
           </div>
         </Link>
+
+        {/* Keyboard hint */}
+        <div className="mt-12 flex items-center gap-3 label text-bone-mute">
+          <KeyHint>←</KeyHint>
+          <KeyHint>→</KeyHint>
+          <span>{t.nav.keyboardHint}</span>
+        </div>
       </section>
     </article>
   );
@@ -304,6 +340,76 @@ function RuleDivider({ align }: { align: "left" | "right" | "full" }) {
         className={`h-px ${widths[align]} bg-bone-mute/40`}
         data-reveal="scaleX"
       />
+    </div>
+  );
+}
+
+function KeyHint({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="font-mono text-[11px] inline-flex items-center justify-center min-w-[1.75rem] h-7 px-2 border border-bone-mute/40 rounded-sm text-bone">
+      {children}
+    </span>
+  );
+}
+
+function ProjectPlate({
+  swatch,
+  swatchInk,
+  no,
+  title,
+  subtitle,
+  plateLabel,
+  plateNote,
+}: {
+  swatch: string;
+  swatchInk?: string;
+  no: string;
+  title: string;
+  subtitle: string;
+  plateLabel: string;
+  plateNote: string;
+}) {
+  const ink = swatchInk ?? "text-bone";
+  return (
+    <div
+      className={`relative w-full overflow-hidden ${swatch} aspect-[16/9] md:aspect-[21/9]`}
+      style={{ borderRadius: "2px" }}
+      data-reveal="up"
+    >
+      {/* corner markers */}
+      <span className="absolute top-4 left-4 w-3 h-3 border-t border-l border-current opacity-40" />
+      <span className="absolute top-4 right-4 w-3 h-3 border-t border-r border-current opacity-40" />
+      <span className="absolute bottom-4 left-4 w-3 h-3 border-b border-l border-current opacity-40" />
+      <span className="absolute bottom-4 right-4 w-3 h-3 border-b border-r border-current opacity-40" />
+
+      <div
+        className={`absolute inset-0 p-8 md:p-14 flex flex-col justify-between ${ink}`}
+      >
+        <div className="flex items-start justify-between">
+          <span className="font-mono uppercase tracking-[0.18em] text-[11px] opacity-80">
+            plate № {no}
+          </span>
+          <span className="font-mono uppercase tracking-[0.18em] text-[11px] opacity-80 text-right max-w-[18ch]">
+            {plateLabel}
+          </span>
+        </div>
+
+        <div className="flex items-end justify-between gap-8">
+          <div
+            className="font-display italic leading-[0.9] tracking-[-0.02em]"
+            style={{ fontSize: "clamp(2rem, 7vw, 6rem)" }}
+          >
+            {title}
+            <span className="not-italic">.</span>
+          </div>
+          <div className="hidden md:block max-w-xs font-display italic text-base leading-snug opacity-80 text-right">
+            “{subtitle}.”
+            <div className="mt-3 font-mono uppercase tracking-[0.18em] text-[10px] not-italic opacity-70">
+              — {plateNote}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

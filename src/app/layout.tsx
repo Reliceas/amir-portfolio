@@ -3,6 +3,7 @@ import { Instrument_Serif, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Grain } from "@/components/grain";
 import { RevealObserver } from "@/components/reveal-observer";
+import { getServerLang } from "@/lib/i18n-server";
 
 const serif = Instrument_Serif({
   variable: "--font-serif",
@@ -41,14 +42,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const lang = await getServerLang();
   return (
     <html
-      lang="en"
+      lang={lang}
       className={`${serif.variable} ${sans.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-ink text-bone selection:bg-sodium selection:text-ink">
